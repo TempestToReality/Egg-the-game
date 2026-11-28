@@ -1,0 +1,33 @@
+{
+  "name": "egg-game",
+  "version": "0.5.0",
+  "description": "egg",
+  "main": "electron-main.js",
+  "author": "egg",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.egg.game",
+    "productName": "egg",
+    "files": [
+      "electron-main.js",
+      "index.html",
+      "sw.js",
+      "manifest.json",
+      "icons/**"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "icons/icon-512.png"
+    }
+  }
+}

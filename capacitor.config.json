@@ -1,0 +1,6 @@
+{
+  "appId": "com.egg.game",
+  "appName": "egg",
+  "webDir": "www",
+  "server": { "androidScheme": "http", "cleartext": true }
+}

@@ -1,46 +1,43 @@
 # egg
 
-A 2D side-view browser game inspired by CRACK: a huge egg, the company's tools, and a shift you'd rather not lose control of. One HTML file, no build step needed to play.
+A 2D side-view browser game inspired by CRACK. You work a night shift next to a very large egg: dig, peel and sell what it gives up, keep its aggression down, and don't fall asleep on the job.
+
+Single file, no engine. Autosaves on the device.
 
 ## Play
 
-- **Browser:** open `index.html`, or run the server below and visit its address.
-- **Android:** install the APK from the Android workflow (see Builds).
-- **Windows:** run the portable `.exe` from the Windows workflow.
+| Where | How |
+|---|---|
+| **In Claude** | Open the artifact. Multiplayer works here. |
+| **Browser** | Open `index.html`, or host the folder anywhere static and "Add to Home Screen" (installable PWA, works offline). |
+| **Android** | APK from the Android workflow. |
+| **Windows** | Portable `.exe` from the Windows workflow. |
 
-Progress autosaves on the device.
+Downloaded builds are single-player. Multiplayer (shared egg, sales, payroll, chat) runs only inside Claude.
 
-## Multiplayer
+## Controls
 
-Players share one room: the egg, sales, sleep events, payroll and carts.
-
-1. Run the relay on any machine that stays on (or deploy the `Dockerfile`):
-
-       node server/server.js
-
-   Needs Node 18+, no installs. Env: `PORT` (default 8080), `GAME` (path to the game file). It also serves the game at `http://<host>:8080`.
-2. Everyone opens that address, or in the app goes to **Settings → Connect**, enters a name and `ws://<host>:8080`, then taps **Connect**.
-3. Players with the same `?room=name` share a room (max 16). Health check: `/healthz`.
-
-Use `wss://` behind HTTPS when hosting on the internet. Inside Claude, multiplayer works natively and the Connect row is hidden.
-
-## Builds (GitHub Actions)
-
-| Workflow | Output | Run |
+| | Keyboard | Touch |
 |---|---|---|
-| `android.yml` | `app-debug.apk` (landscape, debug-signed) | Actions → Android → Run workflow |
-| `windows.yml` | portable `.exe` | Actions → Windows → Run workflow |
+| Move | WASD / arrows | on-screen arrows |
+| Use / interact | E, Space, Enter | tap the highlighted object |
+| Change tool | Q | tool bar |
+| Chat (multiplayer) | T | Chat button |
+| Menu | Esc | Menu button |
 
-Download from the run's **Artifacts**. Pushing a tag (`git tag v0.5.0 && git push --tags`) also attaches the files to a Release.
+## Builds
 
-To install the APK, allow "install unknown apps" for your browser or file manager.
+Push this repo to GitHub, then **Actions → Android / Windows → Run workflow**. Download the file from the run's **Artifacts**. Pushing a tag such as `v0.5.0` also attaches it to a Release.
 
-## Layout
+- The APK is a debug build (landscape, default Capacitor icon). Allow "install unknown apps" to install it.
+- Neither workflow has been run yet; expect to fix small things on the first build.
+
+## Files
 
     index.html            the game
-    server/server.js      multiplayer relay (zero dependencies)
+    sw.js, manifest.json  offline + install support
+    icons/                icon-256, icon-512, icon-1080
     electron-main.js      Windows wrapper
     capacitor.config.json Android wrapper
-    .github/workflows/    Android and Windows builds
-    Dockerfile            hosts the server
-    
+    package.json          build dependencies
+    .github/workflows/    android.yml, windows.yml
